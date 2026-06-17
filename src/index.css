@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -22,16 +22,6 @@ body {
     font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
     line-height: 1.5;
     font-weight: 400;
-}
-
-/* Remove default margin on heading elements */
-h1, h2, h3, h4, h5, h6 {
-    margin: 0;
-}
-
-/* Remove default margin on paragraphs */
-p {
-    margin: 0;
 }
 
 @theme inline {
@@ -142,10 +132,52 @@ p {
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+    body {
+        @apply bg-background text-foreground;
     }
+}
+
+/* ── Neon variant ────────────────────────────────────────────────────────
+   Re-theme the reused (light) field components for the dark glass panel.
+   Scoped to `.neon-scope` so no other variant is affected. These rules are
+   unlayered, so they win over Tailwind's layered utilities (e.g. text-gray-700). */
+.neon-scope {
+    color: rgb(226 232 240); /* slate-200 base */
+}
+.neon-scope label {
+    color: rgb(203 213 225); /* slate-300 */
+}
+.neon-scope input,
+.neon-scope textarea {
+    color: rgb(241 245 249); /* slate-100 */
+}
+.neon-scope input::placeholder,
+.neon-scope textarea::placeholder {
+    color: rgb(100 116 139); /* slate-500 */
+}
+.neon-scope input[type='date'] {
+    color-scheme: dark;
+}
+.neon-scope [data-slot='input'],
+.neon-scope [data-slot='textarea'],
+.neon-scope [data-slot='select-trigger'] {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: rgb(241 245 249);
+}
+/* file / attachment / image field surfaces use gray utility classes */
+.neon-scope .bg-gray-50 {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+.neon-scope .border-gray-200,
+.neon-scope .border-gray-300 {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+.neon-scope .text-gray-500,
+.neon-scope .text-gray-600,
+.neon-scope .text-gray-700 {
+    color: rgb(203 213 225);
 }
