@@ -12,7 +12,7 @@ export function FormActions({ controller }) {
     return (
         <div className="border-t border-gray-200 bg-gray-50 px-8 py-6">
             <div className="flex flex-wrap items-center gap-3">
-                <button
+                {/* <button
                     type="button"
                     onClick={handleSubmit}
                     disabled={loading || !isDirty}
@@ -86,7 +86,7 @@ export function FormActions({ controller }) {
                         />
                     </svg>
                     Reset
-                </button>
+                </button> */}
 
                 <div className="ml-auto flex items-center gap-6 text-sm">
                     <span

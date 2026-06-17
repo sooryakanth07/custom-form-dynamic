@@ -22,6 +22,7 @@ import {
     ChecklistField,
     LookupField,
     getFieldComponent,
+    SignatureField
 } from '../fields'
 import { TableFieldCell } from '../tablefields/index.js'
 
@@ -48,6 +49,7 @@ const componentMap = {
     AttachmentField,
     ChecklistField,
     LookupField,
+    SignatureField
 }
 
 // Fixed grid class strings (Tailwind can't see dynamically built class names).
